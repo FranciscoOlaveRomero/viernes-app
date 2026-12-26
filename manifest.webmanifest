@@ -1,0 +1,17 @@
+{
+  "name": "V.I.E.R.N.E.S",
+  "short_name": "VIERNES",
+  "description": "Asistente de bolsillo: campus y correo, solo lo importante.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030b12",
+  "theme_color": "#030b12",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
