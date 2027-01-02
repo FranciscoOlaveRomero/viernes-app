@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VIERNES">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>V.I.E.R.N.E.S</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="escaner" aria-hidden="true"></div>
+<div class="marco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- ============ ACCESO ============ -->
+<section id="acceso" class="pantalla" hidden>
+  <header class="cabecera">
+    <h1 class="nombre">V.I.E.R.N.E.S</h1>
+    <p class="estado"><span class="punto"></span>ACCESO RESTRINGIDO</p>
+  </header>
+  <canvas class="esfera esfera-acceso" id="esfera-acceso" aria-hidden="true"></canvas>
+  <form id="form-acceso" class="tarjeta acceso" autocomplete="off">
+    <label for="clave" class="rotulo">CLAVE DE ACCESO</label>
+    <input id="clave" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"
+           placeholder="xxxx-xxxx-xxxx-xxxx-xxxx-xxxx" required>
+    <button type="submit" class="boton">Identificarse</button>
+    <p class="nota" id="nota-acceso">Solo se pide una vez. Se queda guardada en este iPhone.</p>
+  </form>
+</section>
+
+<!-- ============ INICIO ============ -->
+<section id="inicio" class="pantalla" hidden>
+  <header class="cabecera">
+    <button class="icono-btn" id="btn-ajustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+    <h1 class="nombre">V.I.E.R.N.E.S</h1>
+    <p class="estado" id="estado"><span class="punto"></span><span id="estado-texto">SINCRONIZANDO…</span></p>
+  </header>
+
+  <button class="esfera-btn" id="btn-esfera" aria-label="Sincronizar">
+    <canvas class="esfera" id="esfera" aria-hidden="true"></canvas>
+  </button>
+
+  <p class="frase" id="frase" aria-live="polite"></p>
+  <button class="informe-btn" id="btn-informe" hidden>
+    <span class="rotulo">▸ INFORME DE LA MAÑANA</span><span id="informe-hora"></span>
+  </button>
+
+  <nav class="modulos" aria-label="Módulos">
+    <button class="modulo" data-seccion="prioritario">
+      <span class="mod-num">MÓDULO 01</span>
+      <span class="mod-nombre">PRIORITARIO</span>
+      <span class="mod-cifra" id="n-prioritario">–</span>
+      <span class="etiqueta urgente" id="b-prioritario" hidden>URGENTE</span>
+    </button>
+    <button class="modulo" data-seccion="correo">
+      <span class="mod-num">MÓDULO 02</span>
+      <span class="mod-nombre">CORREO</span>
+      <span class="mod-cifra" id="n-correo">–</span>
+      <span class="etiqueta" id="b-correo" hidden></span>
+    </button>
+    <button class="modulo" data-seccion="campus">
+      <span class="mod-num">MÓDULO 03</span>
+      <span class="mod-nombre">CAMPUS</span>
+      <span class="mod-cifra" id="n-campus">–</span>
+      <span class="etiqueta" id="b-campus" hidden></span>
+    </button>
+    <button class="modulo" data-seccion="plazos">
+      <span class="mod-num">MÓDULO 04</span>
+      <span class="mod-nombre">PLAZOS</span>
+      <span class="mod-cifra" id="n-plazos">–</span>
+      <span class="etiqueta" id="b-plazos" hidden></span>
+    </button>
+  </nav>
+
+  <p class="instalar" id="aviso-instalar" hidden>
+    Para tenerme como app y recibir avisos: <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>.
+  </p>
+</section>
+
+<!-- ============ PANEL (secciones, informe, ajustes) ============ -->
+<section id="panel" class="panel" hidden aria-modal="true" role="dialog" aria-labelledby="panel-titulo">
+  <header class="panel-cab">
+    <button class="icono-btn" id="btn-volver" aria-label="Volver">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+    </button>
+    <div>
+      <p class="mod-num" id="panel-num"></p>
+      <h2 id="panel-titulo"></h2>
+    </div>
+  </header>
+  <div class="panel-filtros" id="panel-filtros"></div>
+  <div class="panel-cuerpo" id="panel-cuerpo"></div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
